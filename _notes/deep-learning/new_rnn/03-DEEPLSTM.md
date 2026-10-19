@@ -72,7 +72,7 @@ d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
 
 理清思路：
 
-1. 输入的数据是独热编码，维度是（batch_size, time_step, 
+1. 输入的数据是独热编码，维度是（batch_size, time_step,
 emdding_dim）
 
 2. 参数初始化以及参数维度设计:
@@ -259,7 +259,7 @@ d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
 
 ```
 
-![LSTM](<../../../assets/img/notes/new_rnn/LSTM VS GRU.png>) 
+![LSTM](<../../../assets/img/notes/new_rnn/LSTM VS GRU.png>)
 
 ![GRU](<../../../assets/img/notes/new_rnn/GRU VS LSTM.png>)
 

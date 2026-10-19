@@ -219,13 +219,13 @@ document.addEventListener('DOMContentLoaded', function() {
 function generateNotesTOC() {
   const tocContent = document.getElementById('toc-content');
   if (!tocContent) return;
-  
+
   // Generate TOC based on the notes structure
   let tocHTML = '<ul>';
-  
+
   // Add main sections
   tocHTML += '<li><a href="#categories" class="toc-level-1">笔记分类</a></li>';
-  
+
   // Add category links
   const categoryLinks = document.querySelectorAll('.toc-link[data-category]');
   categoryLinks.forEach(link => {
@@ -235,10 +235,10 @@ function generateNotesTOC() {
     const count = countEl ? `(${countEl.textContent.trim()})` : '';
     tocHTML += `<li><a href="#" class="toc-level-2" data-category="${link.getAttribute('data-category')}">${categoryName} ${count}</a></li>`;
   });
-  
+
   tocHTML += '</ul>';
   tocContent.innerHTML = tocHTML;
-  
+
   // Add click handlers for category links
   const tocCategoryLinks = tocContent.querySelectorAll('a[data-category]');
   tocCategoryLinks.forEach(link => {
@@ -248,7 +248,7 @@ function generateNotesTOC() {
       showCategory(categoryId);
     });
   });
-  
+
   // Add click handlers for anchor links
   const tocAnchorLinks = tocContent.querySelectorAll('a[href^="#"]');
   tocAnchorLinks.forEach(link => {
@@ -256,7 +256,7 @@ function generateNotesTOC() {
       e.preventDefault();
       const targetId = this.getAttribute('href').substring(1);
       const targetElement = document.getElementById(targetId);
-      
+
       if (targetElement) {
         targetElement.scrollIntoView({
           behavior: 'smooth',
@@ -271,10 +271,10 @@ function generateNotesTOC() {
 function updateCategoryTOC(categoryId) {
   const tocContent = document.getElementById('toc-content');
   if (!tocContent) return;
-  
+
   let tocHTML = '<ul>';
   tocHTML += '<li><a href="#" class="toc-level-1" onclick="showCategories()">← 返回分类列表</a></li>';
-  
+
   // Add notes in this category
   const categorySection = document.getElementById(categoryId);
   if (categorySection) {
@@ -285,7 +285,7 @@ function updateCategoryTOC(categoryId) {
       tocHTML += `<li><a href="${href}" class="toc-level-2">${title}</a></li>`;
     });
   }
-  
+
   tocHTML += '</ul>';
   tocContent.innerHTML = tocHTML;
 }
@@ -298,7 +298,7 @@ function storeCurrentCategory(categoryId) {
 // Generate TOC when page loads
 document.addEventListener('DOMContentLoaded', function() {
   generateNotesTOC();
-  
+
   // Check if we should show a specific category
   const currentCategory = sessionStorage.getItem('currentCategory');
   if (currentCategory) {
@@ -704,6 +704,3 @@ html {
   scroll-behavior: smooth;
 }
 </style>
-
-
-

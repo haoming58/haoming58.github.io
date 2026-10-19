@@ -5,9 +5,11 @@
 ## 🔍 问题诊断
 
 ### 症状
+
 切换到夜间模式后，笔记页面的某些界面元素仍然显示为白色或浅灰色，没有正确应用深色主题。
 
 ### 根本原因
+
 **笔记页面布局中使用了硬编码的颜色值**，这些颜色没有响应主题切换。
 
 ## 🛠️ 修复详情
@@ -19,6 +21,7 @@
 #### 1. 侧边栏背景和边框（第64-70行）
 
 **修复前：**
+
 ```css
 .note-sidebar {
   background: linear-gradient(180deg, var(--global-bg-color) 0%, rgba(71, 85, 105, 0.02) 100%);
@@ -28,6 +31,7 @@
 ```
 
 **修复后：**
+
 ```css
 .note-sidebar {
   background: var(--global-bg-color);
@@ -41,6 +45,7 @@
 #### 2. TOC 链接悬停状态（第153-158行）
 
 **修复前：**
+
 ```css
 .note-toc a:hover {
   background: rgba(71, 85, 105, 0.08);  /* 硬编码浅灰色 */
@@ -48,6 +53,7 @@
 ```
 
 **修复后：**
+
 ```css
 .note-toc a:hover {
   background: var(--global-divider-color);
@@ -57,6 +63,7 @@
 #### 3. TOC 链接激活状态（第164-169行）
 
 **修复前：**
+
 ```css
 .note-toc a.active {
   background: linear-gradient(90deg, rgba(71, 85, 105, 0.12) 0%, rgba(71, 85, 105, 0.05) 100%);
@@ -64,6 +71,7 @@
 ```
 
 **修复后：**
+
 ```css
 .note-toc a.active {
   background: var(--global-divider-color);
@@ -73,6 +81,7 @@
 #### 4. 移动端侧边栏阴影（第345行）
 
 **修复前：**
+
 ```css
 @media (max-width: 768px) {
   .note-sidebar {
@@ -82,6 +91,7 @@
 ```
 
 **修复后：**
+
 ```css
 @media (max-width: 768px) {
   .note-sidebar {
@@ -93,6 +103,7 @@
 #### 5. 移动端切换按钮阴影（第380行）
 
 **修复前：**
+
 ```css
 .mobile-toc-toggle {
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
@@ -100,6 +111,7 @@
 ```
 
 **修复后：**
+
 ```css
 .mobile-toc-toggle {
   box-shadow: 0 2px 8px var(--global-divider-color);
@@ -111,12 +123,14 @@
 这些 CSS 变量会根据主题自动切换：
 
 ### 浅色模式（`:root`）
+
 ```scss
 --global-bg-color: #ffffff;
 --global-divider-color: rgba(0, 0, 0, 0.1);
 ```
 
 ### 深色模式（`html[data-theme="dark"]`）
+
 ```scss
 --global-bg-color: #1d1f27;  /* 深灰色背景 */
 --global-divider-color: #424246;  /* 深色分隔线 */
@@ -125,6 +139,7 @@
 ## ✅ 修复效果
 
 修复后，笔记页面在深色模式下：
+
 - ✅ 侧边栏背景正确显示为深色
 - ✅ TOC 链接悬停效果使用深色背景
 - ✅ 激活的 TOC 链接使用深色背景高亮
@@ -171,6 +186,7 @@ html[data-theme="dark"] { ... }
 修复后请测试：
 
 ### 桌面端
+
 - [ ] 侧边栏背景在深色模式下显示为深色
 - [ ] TOC 链接悬停时背景为深色高亮
 - [ ] 激活的 TOC 链接正确显示深色背景
@@ -178,12 +194,14 @@ html[data-theme="dark"] { ... }
 - [ ] 主内容区域背景为深色
 
 ### 移动端（≤768px）
+
 - [ ] 侧边栏在深色模式下正确显示
 - [ ] 菜单按钮样式在深色模式下可见
 - [ ] 侧边栏阴影适配深色主题
 - [ ] 遮罩层正常工作
 
 ### 主题切换
+
 - [ ] System → Light 所有元素正确切换
 - [ ] Light → Dark 所有元素正确切换  
 - [ ] Dark → System 所有元素正确切换

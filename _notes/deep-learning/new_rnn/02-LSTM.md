@@ -81,6 +81,7 @@ LSTM 的核心在于其**双轨机制**：一条用于存储**长期信息（记
 #### 2. 采纳新知识
 
 清理完毕后，网络开始准备接收新信息。这需要两个步骤：
+
 1.  首先，**候选记忆元 ($\tilde{C}_t$)** 基于 $X_t$ 和 $H_{t-1}$ 计算出所有**潜在的新知识**。
 2.  紧接着，**输入门 ($I_t$)** 充当另一个过滤器，它决定 $\tilde{C}_t$ 中**哪些部分是值得采纳的**。只有当 $I_t$ 的值接近 $1$ 时，对应的 $\tilde{C}_t$ 元素才会被考虑写入长期记忆。
 
@@ -151,6 +152,7 @@ def init_lstm_state(batch_size, num_hiddens, device):
             torch.zeros((batch_size, num_hiddens), device=device))
 
 ```
+
 $H$ (隐状态): $(N, H)$
 
 $C$ (记忆元): $(N, H)$
@@ -198,7 +200,7 @@ model = d2l.RNNModelScratch(len(vocab), num_hiddens, device, get_lstm_params,
 d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
 ```  
 
-![LSTM训练结果]({{ '/assets/img/notes/new_rnn/LSTM.png' | relative_url }}) 
+![LSTM训练结果]({{ '/assets/img/notes/new_rnn/LSTM.png' | relative_url }})
 
 ```python
 num_inputs = vocab_size
@@ -207,6 +209,7 @@ model = d2l.RNNModel(lstm_layer, len(vocab))
 model = model.to(device)
 d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
 ```  
+
 ![LSTM简洁实现]({{ '/assets/img/notes/new_rnn/LSTM1.png' | relative_url }})
 
 ## 2.4 问题
@@ -307,6 +310,7 @@ $$C_t = F_t \odot C_{t-1} + I_t \odot \tilde{C}_t$$
 $$H_t = O_t \odot C_t \quad (\text{假设没有第二个 tanh})$$
 
 那么 $H_t$ 的值也会变得巨大。这会带来两个严重问题：
+
 1.  **数值不稳定**：巨大的值传入后续的网络层，容易导致梯度爆炸，使得训练难以收敛。
 2.  **不匹配**：神经网络的其他部分（如其他门的输入）通常期望接收范围在 $[-1, 1]$ 或 $[0, 1]$ 左右的标准化输入。
 

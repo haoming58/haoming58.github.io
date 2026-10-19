@@ -15,6 +15,7 @@ redirect_from:
 ## 1.1 问题
 
 RNN的挑战：
+
 1. 早期的观测值很重要
 2. 某些词元不是很重要
 3. 梯度消失和爆炸
@@ -64,7 +65,7 @@ $$H_t = Z_t \odot H_{t-1} + (1 - Z_t) \odot \tilde{H}_t$$
 
 ### 1.2.4 整体思路梳理
 
-$$h_t = h_{t-1} W_{h} + x_t W_{x}$$ 
+$$h_t = h_{t-1} W_{h} + x_t W_{x}$$
 
 希望下一代的模块，能够克服上述提到的挑战以及长期依赖。
 
@@ -79,6 +80,7 @@ $$\tilde{H}_t = \text{tanh}(X_t W_{xh} + \underbrace{(R_t \odot H_{t-1})}_{\text
 $$H_t = Z_t \odot H_{t-1} + (1 - Z_t) \odot \tilde{H}_t$$
 
 **逻辑分析**：
+
 - **目标**：保持 $$H_t \approx H_{t-1}$$，即让长期记忆接管。
 - **门控设置**：模型会学习设置 $$Z_t$$ 接近 $$\mathbf{1}$$。
 - **结果**：$$H_t \approx \mathbf{1} \odot H_{t-1} + \mathbf{0} \odot \tilde{H}_t \approx H_{t-1}$$。
@@ -127,6 +129,7 @@ $$\mathbf{Z}_t = \sigma(\mathbf{X}_t \mathbf{W}_{xz} + \mathbf{H}_{t-1} \mathbf{
 要求 $$\mathbf{Z}_t$$ 的维度为 $$(N, H)$$。
 
 **推导：**
+
 - $$\mathbf{X}_t \mathbf{W}_{xz}$$：$$(N, V) \times (V, H) \rightarrow (N, H)$$
 - $$\mathbf{H}_{t-1} \mathbf{W}_{hz}$$：$$(N, H) \times (H, H) \rightarrow (N, H)$$
 
@@ -209,9 +212,10 @@ def init_gru_state(batch_size, num_hiddens, device):
     return (torch.zeros((batch_size, num_hiddens), device=device), )
 ```
 
-有了基本的初始化和参数设置，构建每个循环单元 
+有了基本的初始化和参数设置，构建每个循环单元
 
 **函数说明：**
+
 - 输入：`inputs` - 时间步数据，`state` - 初始隐藏状态，`params` - 模型参数
 - 循环处理：每次提取一个时间步的数据 `X`，其形状为 `(batch_size, vocab_size)`
 - `@` 运算符：PyTorch（以及 NumPy 3.5+）中专门用于执行矩阵乘法
@@ -287,6 +291,7 @@ model = d2l.RNNModelScratch(len(vocab), num_hiddens, device, get_params,
 d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
      
 ```
+
  ![alt text]({{ '/assets/img/notes/new_rnn/GRU.png' | relative_url }})
 
 下面是简洁实现，速度更快：它将整个时间序列的计算下沉到了底层高度优化的 C++/CUDA 代码中执行，而极大减少了 Python 层面的开销和 GPU 内核启动次数
@@ -301,6 +306,7 @@ model = model.to(device)
 d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
      
 ```
+
 ![alt text]({{ '/assets/img/notes/new_rnn/GRU_1.png' | relative_url }})
 
 # 3. 问题
@@ -329,7 +335,7 @@ $$H_t = \tanh(\mathbf{X}_t \mathbf{W}_{xh} + \mathbf{b}_h)$$
 | 批量大小 | `batch_size` | 32 | 决定"并行度"和梯度稳定性。越大训练越快（GPU利用率高），梯度估计越准确，但可能陷入局部最优。 |
 | 时间步数 | `num_steps` | 35 | 决定"看多远"。即模型一次能往回看多少个词的历史。太短学不到长距离依赖，太长计算开销大且可能梯度衰减。 |
 
-![alt text]({{ '/assets/img/notes/new_rnn/COMPARISION_GRU.png' | relative_url }}) 
+![alt text]({{ '/assets/img/notes/new_rnn/COMPARISION_GRU.png' | relative_url }})
 
 ### 3.3 比较 nn.RNN 和 nn.GRU 的不同实现对运行时间、困惑度和输出字符串的影响
 
@@ -486,4 +492,4 @@ d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
 
 ```
 
-![alt text]({{ '/assets/img/notes/new_rnn/no_r.png' | relative_url }}) 
+![alt text]({{ '/assets/img/notes/new_rnn/no_r.png' | relative_url }})

@@ -1,13 +1,15 @@
 # 主题切换问题修复报告
 
-生成时间：2025-11-07
+> 生成时间：2025-11-07
 
 ## 🔍 问题诊断
 
 ### 症状
+
 调成夜晚模式后，网站主题切换出现视觉问题。
 
 ### 根本原因
+
 **过渡时间不匹配** - CSS 和 JavaScript 的过渡时间设置不一致。
 
 #### 问题详情
@@ -22,6 +24,7 @@
      transition-delay: 0 !important;
    }
    ```
+
    CSS 定义的过渡时间：**750ms**
 
 2. **JavaScript 设置** (`assets/js/theme.js` 第251行 - 修复前)
@@ -33,11 +36,13 @@
      }, 500);  // ❌ 只等待 500ms
    };
    ```
+
    JavaScript 原设置：**500ms**
 
 ### 问题影响
 
 当用户切换主题（特别是切换到夜间模式）时：
+
 1. JavaScript 添加 `transition` 类并启动 CSS 过渡动画（750ms）
 2. 但 500ms 后 JavaScript 就移除了 `transition` 类
 3. 导致过渡动画在完成前被中断
@@ -46,11 +51,13 @@
 ## ✅ 修复方案
 
 ### 修改文件
+
 `d:\Github\haoming58.github.io\assets\js\theme.js`
 
 ### 修改内容
 
 **修复前：**
+
 ```javascript
 let transTheme = () => {
   document.documentElement.classList.add("transition");
@@ -61,6 +68,7 @@ let transTheme = () => {
 ```
 
 **修复后：**
+
 ```javascript
 let transTheme = () => {
   document.documentElement.classList.add("transition");
@@ -73,6 +81,7 @@ let transTheme = () => {
 ### 修复原理
 
 现在 JavaScript 的延迟时间（750ms）与 CSS 的过渡时间（750ms）完全匹配，确保：
+
 - 过渡动画能够完整播放
 - 主题切换流畅无闪烁
 - 用户体验一致
@@ -97,7 +106,7 @@ let transTheme = () => {
 ### HTML 属性
 
 ```html
-<html 
+<html
   data-theme-setting="dark"   <!-- 用户选择：dark/light/system -->
   data-theme="dark"            <!-- 实际主题：dark/light -->
 >
@@ -111,7 +120,7 @@ let transTheme = () => {
 
 ### 主题按钮状态
 
-```liquid
+```html
 <!-- System 模式 -->
 <i class="ti ti-sun-moon" id="light-toggle-system"></i>
 
@@ -127,7 +136,7 @@ let transTheme = () => {
 修复后请验证以下场景：
 
 - [ ] System → Light 切换流畅
-- [ ] Light → Dark 切换流畅  
+- [ ] Light → Dark 切换流畅
 - [ ] Dark → System 切换流畅
 - [ ] 刷新页面后主题保持
 - [ ] 代码高亮正确切换
@@ -172,12 +181,15 @@ setTimeout(() => {
 ### 性能考虑
 
 当前的 750ms 是一个平衡：
+
 - 足够快，用户不会觉得卡顿
 - 足够慢，过渡效果明显流畅
 - 给所有元素（包括图表、代码块）足够时间完成过渡
 
 ---
 
-**修复状态：** ✅ 已完成  
-**测试状态：** ⏳ 待部署后验证  
-**优先级：** 🔴 高（影响用户体验）
+| 项目 | 状态 |
+| --- | --- |
+| **修复状态** | ✅ 已完成 |
+| **测试状态** | ⏳ 待部署后验证 |
+| **优先级** | 🔴 高（影响用户体验） |

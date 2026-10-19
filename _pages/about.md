@@ -33,9 +33,8 @@ Feel free to explore these pages to learn more.
 ## Research Interests
 
 - Internet of Things (IoT)
-- Antennas 
-- Deep learning 
+- Antennas
+- Deep learning
 - Natural language processing
 - Time‑series forecasting
 - Nonlinear dynamic systems
-

@@ -82,6 +82,7 @@ def __init__(self, vocab_size, embed_size, num_hiddens, num_layers, dropout=0, *
     # 将 RNN 的输出转化为词表大小的概率分布
     self.dense = nn.Linear(num_hiddens, vocab_size)
 ```
+
 编码器的初始状态： 以及给后续的解码器件的初始状态
 
 ```python
@@ -98,6 +99,7 @@ def init_state(self, enc_outputs, enc_valid_lens, *args):
     return (outputs.permute(1, 0, 2), hidden_state, enc_valid_lens)
 
 ```
+
 数据流的核心，由于这里的细节较多，因此，先整理整体思路：
 
 1. 编码器
@@ -118,7 +120,7 @@ def init_state(self, enc_outputs, enc_valid_lens, *args):
 
 3. 解码器：
 
-拼接输入：这一步的输入词 $x$ +  $Context 
+拼接输入：这一步的输入词 $x$ +  $Context
 
 进行RNN运算
 
@@ -230,6 +232,7 @@ decoder = Seq2SeqAttentionDecoder(
 net = d2l.EncoderDecoder(encoder, decoder)
 d2l.train_seq2seq(net, train_iter, lr, num_epochs, tgt_vocab, device)
 ```
+
 ![alt text](../../../assets/img/notes/Attention/image.png)
 
 测试
@@ -247,6 +250,7 @@ attention_weights = torch.cat([step[0][0][0] for step in dec_attention_weight_se
     1, 1, -1, num_steps))
 
 ```
+
 ![alt text](../../../assets/img/notes/Attention/image-2.png)
 
 ```python
@@ -255,6 +259,7 @@ d2l.show_heatmaps(
     attention_weights[:, :, :, :len(engs[-1].split()) + 1].cpu(),
     xlabel='Key positions', ylabel='Query positions')
 ```
+
 ![alt text](../../../assets/img/notes/Attention/image-1.png)
 
 ## 4.3 问题

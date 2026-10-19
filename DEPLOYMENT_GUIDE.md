@@ -14,6 +14,7 @@
 ## 项目概述
 
 这是一个基于 Jekyll 的学术个人网站，托管在 GitHub Pages 上。网站包含：
+
 - 个人简介
 - 出版物列表
 - 博客文章
@@ -24,12 +25,14 @@
 ## 技术栈
 
 ### 核心技术
+
 - **Jekyll 4.4.1**: 静态网站生成器
 - **Ruby 3.2**: 运行环境
 - **GitHub Actions**: CI/CD 自动化部署
 - **GitHub Pages**: 网站托管服务
 
 ### 关键依赖
+
 ```ruby
 # Gemfile
 gem 'jekyll'                          # 静态网站生成器
@@ -93,6 +96,7 @@ haoming58.github.io/
 ### 3. 笔记页面工作原理
 
 #### Front Matter 配置
+
 ```yaml
 ---
 layout: note_with_toc           # 使用带目录的布局
@@ -107,6 +111,7 @@ redirect_from:
 ```
 
 #### 关键特性
+
 - **自动生成目录**：JavaScript 解析 `h1`-`h6` 标题
 - **数学公式支持**：MathJax 渲染 LaTeX 公式
 - **URL 重定向**：`jekyll-redirect-from` 插件处理旧链接
@@ -119,6 +124,7 @@ redirect_from:
 ### 方式一：GitHub Actions 自动部署（推荐）
 
 #### 1. GitHub 仓库设置
+
 1. 进入仓库 **Settings** → **Pages**
 2. 设置 **Source** 为 `GitHub Actions`
 3. 保存配置
@@ -206,14 +212,17 @@ git subtree push --prefix _site origin gh-pages
 ### 问题 1：文档内容不完整（Git 合并冲突）
 
 #### 现象
+
 - 文档结尾突然截断
 - 出现 `<<<<<<<`, `=======`, `>>>>>>>` 标记
 - GitHub 上显示格式错误
 
 #### 根因
+
 Git 合并时产生冲突，冲突标记未清理
 
 #### 解决方案
+
 ```bash
 # 1. 搜索冲突标记
 grep -r "<<<<<<" .
@@ -232,13 +241,16 @@ git push
 ### 问题 2：Permalink 导致 404
 
 #### 现象
+
 - 旧的中文 URL `/notes/通过时间反向传播/` 可访问
 - 新的英文 URL `/notes/backpropagation-through-time/` 返回 404
 
 #### 根因
+
 Front matter 配置错误或未生效
 
 #### 解决方案
+
 修改 `06 - 通过时间反向传播.md` 的 Front matter：
 
 ```yaml
@@ -252,6 +264,7 @@ redirect_from:
 ```
 
 **注意事项**：
+
 - `permalink` 必须以 `/` 开头和结尾
 - 确保 `_config.yml` 中启用了 `jekyll-redirect-from` 插件
 - 重新构建后需要等待 1-3 分钟生效
@@ -261,28 +274,35 @@ redirect_from:
 ### 问题 3：GitHub Actions 构建失败（sass-embedded）
 
 #### 现象
+
 ```
 Error: Could not find gem 'sass-embedded (= 1.77.6)'
 ```
 
 #### 根因
+
 `sass-embedded` 版本 1.77.6 在 RubyGems 上**不存在**（版本号跳过）
 
 #### 解决方案 1（失败）
+
 ```ruby
 # Gemfile
 gem 'sass-embedded', '~> 1.69.0'
 ```
+
 **结果**：安装成功，但构建失败（不支持 `color.channel()` 函数）
 
 #### 解决方案 2（失败）
+
 ```ruby
 # Gemfile
 gem 'sass-embedded', '~> 1.77.8'
 ```
+
 **结果**：安装成功，但构建失败（仍不支持 `color.channel()` 函数）
 
 #### 最终解决方案（成功）
+
 修改 `_sass/_themes.scss`，替换新 API 为传统 API：
 
 ```scss
@@ -304,6 +324,7 @@ gem 'sass-embedded', '~> 1.77.8'
 ```
 
 **原因**：
+
 - `color.channel()` 是 Sass Color Module Level 4 的新 API
 - `sass-embedded 1.77.8` 及更早版本均不支持
 - `red()`, `green()`, `blue()` 是 Sass 1.0 就存在的传统函数，完全兼容
@@ -313,15 +334,18 @@ gem 'sass-embedded', '~> 1.77.8'
 ### 问题 4：bundle install 失败（依赖冲突）
 
 #### 现象
+
 ```
 Error: This Bundle hasn't been installed yet. 
 Run `bundle install` to update and install the bundled gems.
 ```
 
 #### 根因
+
 工作流中先执行 `bundle update`，但依赖尚未安装
 
 #### 解决方案
+
 修改 `.github/workflows/deploy.yml`：
 
 ```yaml
@@ -346,6 +370,7 @@ Run `bundle install` to update and install the bundled gems.
 ### 1. 网站未更新
 
 **排查步骤**：
+
 1. 检查 GitHub Actions 是否成功运行（绿色勾）
 2. 查看最新一次运行的日志
 3. 确认提交已推送到 `main` 分支
@@ -358,11 +383,13 @@ Run `bundle install` to update and install the bundled gems.
 ### 2. 数学公式不显示
 
 **检查项**：
+
 1. `_config.yml` 中 `enable_math: true`
 2. 页面 Front matter 中未设置 `math: false`
 3. MathJax 脚本已加载
 
 **正确的公式语法**：
+
 ```markdown
 行内公式：$E = mc^2$
 块级公式：
@@ -376,10 +403,12 @@ $$
 ### 3. 目录不生成
 
 **原因**：
+
 - 文档中没有标题（`h1`-`h6`）
 - JavaScript 执行失败
 
 **解决方案**：
+
 1. 确保文档有合适的标题结构
 2. 检查浏览器控制台是否有 JavaScript 错误
 3. 验证 `_layouts/note_with_toc.html` 中的 TOC 生成脚本
@@ -389,11 +418,13 @@ $$
 ### 4. 样式丢失
 
 **可能原因**：
+
 - Sass/SCSS 编译失败
 - `assets/css/main.scss` 路径错误
 - `_config.yml` 中 `baseurl` 配置错误
 
 **解决方案**：
+
 ```yaml
 # _config.yml
 baseurl: ""  # GitHub Pages 个人站点留空
@@ -405,6 +436,7 @@ url: "https://haoming58.github.io"
 ### 5. 中文 URL 编码问题
 
 **推荐做法**：
+
 - 使用英文 `permalink`
 - 用 `redirect_from` 保留旧的中文 URL 兼容性
 
@@ -420,12 +452,14 @@ redirect_from:
 ## 部署检查清单
 
 ### 提交前
+
 - [ ] 本地 `bundle exec jekyll serve` 预览正常
 - [ ] 所有 Markdown 文件 Front matter 正确
 - [ ] 图片链接使用相对路径或 `{{ site.baseurl }}`
 - [ ] 无 Git 合并冲突标记
 
 ### 推送后
+
 - [ ] GitHub Actions 构建成功（绿色勾）
 - [ ] 访问 https://haoming58.github.io 验证
 - [ ] 检查 `sitemap.xml` 是否包含新页面

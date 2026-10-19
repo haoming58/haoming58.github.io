@@ -5,9 +5,11 @@
 ## 📂 当前分类结构
 
 ### 1. Deep Learning
+
 主分类，包含深度学习相关的所有笔记
 
 #### 子分类：RNN
+
 基础 RNN 笔记（共6篇）
 
 | # | 文件名 | 标题 | URL |
@@ -20,6 +22,7 @@
 | 6 | `06 - 通过时间反向传播.md` | 6 通过时间反向传播 | `/notes/backpropagation-through-time/` |
 
 #### 子分类：Advanced RNN
+
 进阶 RNN 笔记（共1篇）
 
 | # | 文件名 | 标题 | URL |
@@ -29,6 +32,7 @@
 ---
 
 ### 2. Data Structures
+
 数据结构与算法笔记（共1篇）
 
 | # | 文件名 | 标题 | URL |
@@ -38,6 +42,7 @@
 ---
 
 ### 3. 天线
+
 天线设计笔记（共1篇）
 
 | # | 文件名 | 标题 | URL |
@@ -77,14 +82,18 @@ Notes (笔记)
 ## ⚠️ 注意事项
 
 ### 文件名问题
+
 以下文件仍包含 " copy" 后缀：
+
 - `04-循环神经网络从0开始实现 copy.md`
 - `05-循环神经网络简洁实现 copy.md`
 
 **说明**：这不影响网站显示，因为 `permalink` 已经正确设置为英文 URL。
 
 ### Permalink 问题
+
 天线笔记的 permalink 仍使用中文：
+
 - `permalink: /notes/天线设计基础/`
 
 **建议**：改为英文 URL，例如 `/notes/antenna-design-basics/`

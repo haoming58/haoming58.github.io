@@ -143,7 +143,6 @@ logits = self.out_head(x)
 计算： [1, 3, 768] $\times$ [768, 50257]
 
 维度： [1, 3, 50257]理解： * 这一步产生了一个巨大的评分表。
- 
 
 ```python
 class DummyGPTModel(nn.Module):
@@ -222,7 +221,6 @@ print("输出形状 (Batch, Seq, Vocab):", logits.shape)
 
     输入形状 (Batch, Seq): torch.Size([2, 4])
     输出形状 (Batch, Seq, Vocab): torch.Size([2, 4, 50257])
-    
 
 ## 模块二：层归一化（Layer Normalization）
 
@@ -253,7 +251,6 @@ print(out)
     tensor([[0.2260, 0.3470, 0.0000, 0.2216, 0.0000, 0.0000],
             [0.2133, 0.2394, 0.0000, 0.5198, 0.3297, 0.0000]],
            grad_fn=<ReluBackward0>)
-    
 
 ```python
 # 沿特征维度（dim=-1）计算每个样本的均值和方差
@@ -270,7 +267,6 @@ print("方差:\n", var)
     方差:
      tensor([[0.0231],
             [0.0398]], grad_fn=<VarBackward0>)
-    
 
 ```python
 # 手动归一化：(x - mean) / std，结果应使均值≈0、方差≈1
@@ -294,7 +290,6 @@ print("归一化后方差:\n", var)
     归一化后方差:
      tensor([[1.0000],
             [1.0000]], grad_fn=<VarBackward0>)
-    
 
 ```python
 # 关闭科学计数法，让极小值（如 9.93e-09）显示为 0.0000
@@ -309,7 +304,6 @@ print("方差（等于 1）:\n", var)
     方差（等于 1）:
      tensor([[1.0000],
             [1.0000]], grad_fn=<VarBackward0>)
-    
 
 ```python
 class LayerNorm(nn.Module):
@@ -355,7 +349,6 @@ print("Variance:\n", var)
     Variance:
      tensor([[1.0000],
             [1.0000]], grad_fn=<VarBackward0>)
-    
 
 ## 模块三：GELU 激活函数
 
@@ -405,28 +398,24 @@ plt.show()
          11     plt.subplot(1, 2, i)
          13     plt.title(f"{label} activation")
          14     plt.xlabel("x")
-    
 
     File C:\envs\d2l\lib\site-packages\matplotlib\pyplot.py:2988, in plot(scalex, scaley, data, *args, **kwargs)
        2986 @_copy_docstring_and_deprecators(Axes.plot)
        2987 def plot(*args, scalex=True, scaley=True, data=None, **kwargs):
        2989         *args, scalex=scalex, scaley=scaley,
        2990         **({"data": data} if data is not None else {}), **kwargs)
-    
 
     File C:\envs\d2l\lib\site-packages\matplotlib\axes\_axes.py:1607, in Axes.plot(self, scalex, scaley, data, *args, **kwargs)
        1605 lines = [*self._get_lines(*args, data=data, **kwargs)]
        1606 for line in lines:
        1608 self._request_autoscale_view(scalex=scalex, scaley=scaley)
        1609 return lines
-    
 
     File C:\envs\d2l\lib\site-packages\matplotlib\axes\_base.py:2105, in _AxesBase.add_line(self, line)
        2102 if line.get_clip_path() is None:
        2103     line.set_clip_path(self.patch)
        2106 if not line.get_label():
        2107     line.set_label('_line%d' % len(self.lines))
-    
 
     File C:\envs\d2l\lib\site-packages\matplotlib\axes\_base.py:2127, in _AxesBase._update_line_limits(self, line)
        2123 def _update_line_limits(self, line):
@@ -435,7 +424,6 @@ plt.show()
        2126     """
        2128     if path.vertices.size == 0:
        2129         return
-    
 
     File C:\envs\d2l\lib\site-packages\matplotlib\lines.py:1022, in Line2D.get_path(self)
        1017 """
@@ -444,17 +432,14 @@ plt.show()
        1020 """
        1021 if self._invalidy or self._invalidx:
        1023 return self._path
-    
 
     File C:\envs\d2l\lib\site-packages\matplotlib\lines.py:663, in Line2D.recache(self, always)
         661 if always or self._invalidx:
         662     xconv = self.convert_xunits(self._xorig)
         664 else:
         665     x = self._x
-    
 
 ![GELU vs ReLU]({{ '/assets/img/notes/LLM/3.GPT_19_1.png' | relative_url }})
-    
 
 ```python
 class FeedForward(nn.Module):
@@ -697,10 +682,12 @@ if __name__ == "__main__":
 ## 模块六：Transformer 块（Transformer Block）
 
 标准 Pre-Norm 结构（先归一化再送入子层）：  
+
 ```
 x → LayerNorm → MultiHeadAttention → Dropout → +x（残差）
   → LayerNorm → FeedForward       → Dropout → +x（残差）
 ```
+
 GPT-2 将 12 个这样的块串联（`n_layers=12`），逐层提炼语义表示。
 
 ```python
@@ -814,6 +801,7 @@ print("Output shape:", output.shape)
 ## 模块七：完整 GPT 模型
 
 将所有组件组装为 GPT-2（124M 参数）：  
+
 ```
 token ID [B,S] → tok_emb[50257,768] + pos_emb[1024,768]
               → Dropout
@@ -908,7 +896,6 @@ print("Output layer shape:", model.out_head.weight.shape)            # [50257, 7
 
     Token embedding layer shape: torch.Size([50257, 768])
     Output layer shape: torch.Size([50257, 768])
-    
 
 ```python
 # Weight Tying：tok_emb 与 out_head 共享权重，减少 50257×768 ≈ 3860万参数
@@ -1004,7 +991,6 @@ print(decoded_text)
 
     生成的文字内容:
     Hello, I am drone Omni SSLmyra muc native
-    
 
 ```python
 def text_to_token_ids(text, tokenizer):
@@ -1046,7 +1032,6 @@ print("Output text:\n", token_ids_to_text(token_ids, tokenizer))
 
     Output text:
      Every effort moves you horizontRoomki laserutfucks Levels Nice Sir dentistvertingIKLG queer()PC Byzantine terrorist UEfol
-    
 
 ## 模块九：损失计算（Cross-Entropy Loss）
 
@@ -1084,7 +1069,6 @@ print("概率分布形状:", probas.shape)     # [2, 3, 50257]
 ```
 
     概率分布形状: torch.Size([2, 3, 50257])
-    
 
 ```python
 # 贪心预测：每个位置取概率最高的 token ID
@@ -1096,11 +1080,10 @@ print("预测 Token IDs:\n", token_ids)
      tensor([[[25388],
              [41068],
              [49272]],
-    
+
             [[ 2109],
              [ 3957],
              [30269]]])
-    
 
 ```python
 # 对比目标词与模型预测词（未训练模型预测结果是随机的）
@@ -1112,7 +1095,6 @@ print(f"输出批次 1: {token_ids_to_text(token_ids[0].flatten(), tokenizer)}")
 
     目标批次 1:  effort moves you
     输出批次 1:  compressedseq deterrence
-    
 
 看这个没有经过训练的，正确词的概率。
 
@@ -1149,7 +1131,6 @@ print("交叉熵损失（手动推导）:", neg_avg_log_probas)
     对数概率: tensor([-12.2441, -12.0361, -12.5687, -11.2636, -10.6095, -11.4755])
     平均对数概率: tensor(-11.6996)
     交叉熵损失（手动推导）: tensor(11.6996)
-    
 
 ```python
 # PyTorch cross_entropy 要求输入为 [N, C]，目标为 [N]
@@ -1168,7 +1149,6 @@ print("Cross-entropy loss:", loss)
     展平后的 logits: torch.Size([6, 50257])
     展平后的目标: torch.Size([6])
     Cross-entropy loss: tensor(11.6996)
-    
 
 上面手动推导的过程与 PyTorch 内置函数完全等价：
 
@@ -1201,7 +1181,6 @@ print("Tokens:", total_tokens)
 
     Characters: 20479
     Tokens: 5145
-    
 
 ```python
 
