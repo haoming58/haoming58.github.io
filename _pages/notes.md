@@ -1,8 +1,8 @@
 ---
 layout: note_with_toc
-title: 学习笔记
+title: notes
 permalink: /notes/
-description: 个人学习笔记，包含机器学习和天线设计等各类知识总结
+description: Study notes on machine learning, LLMs, algorithms, and antenna design
 nav: true
 nav_order: 3
 ---
@@ -15,8 +15,8 @@ nav_order: 3
   {% if categories.size > 0 or uncategorized.size > 0 %}
     <div class="notes-toc" id="categories">
       <div class="notes-overview-header">
-        <h1>学习笔记</h1>
-        <p class="notes-overview-sub">{{ site.notes.size }} 篇笔记 · {{ categories.size }} 个分类</p>
+        <h1>Notes</h1>
+        <p class="notes-overview-sub">{{ site.notes.size }} note{% if site.notes.size != 1 %}s{% endif %} · {{ categories.size }} categor{% if categories.size == 1 %}y{% else %}ies{% endif %}</p>
       </div>
       <div class="categories-grid">
         {% for category in categories %}
@@ -35,7 +35,7 @@ nav_order: 3
                 {% endfor %}
                 {% assign uncat_in_cat = category.items | where: 'subcategory', blank %}
                 {% if uncat_in_cat.size > 0 %}
-                  <span class="sub-chip sub-chip-misc">其他 <em>{{ uncat_in_cat.size }}</em></span>
+                  <span class="sub-chip sub-chip-misc">Other <em>{{ uncat_in_cat.size }}</em></span>
                 {% endif %}
               </div>
             </a>
@@ -48,7 +48,7 @@ nav_order: 3
               <span class="category-card-count">{{ uncategorized.size }}</span>
             </div>
             <div class="category-card-subs">
-              <span class="sub-chip sub-chip-misc">未分类</span>
+              <span class="sub-chip sub-chip-misc">Uncategorized</span>
             </div>
           </a>
         {% endif %}
@@ -61,9 +61,9 @@ nav_order: 3
     {% if category.name != blank %}
       <div class="category-section" id="{{ category.name | slugify }}" style="display: none;">
         <div class="notes-header">
-          <a href="#" class="back-link" onclick="showCategories()">← 返回分类</a>
+          <a href="#" class="back-link" onclick="showCategories()">← Back to categories</a>
           <h1>{{ category.name }}</h1>
-          <p class="notes-description">{{ category.items.size }} 篇笔记</p>
+          <p class="notes-description">{{ category.items.size }} note{% if category.items.size != 1 %}s{% endif %}</p>
         </div>
 
         {% comment %} Group by subcategory if exists {% endcomment %}
@@ -134,9 +134,9 @@ nav_order: 3
   {% if uncategorized.size > 0 %}
     <div class="category-section" id="uncategorized" style="display: none;">
       <div class="notes-header">
-        <a href="#" class="back-link" onclick="showCategories()">← 返回分类</a>
-        <h1>未分类笔记</h1>
-        <p class="notes-description">{{ uncategorized.size }} 篇笔记</p>
+        <a href="#" class="back-link" onclick="showCategories()">← Back to categories</a>
+        <h1>Uncategorized</h1>
+        <p class="notes-description">{{ uncategorized.size }} note{% if uncategorized.size != 1 %}s{% endif %}</p>
       </div>
       {% assign sorted_uncat = uncategorized | sort: 'path' %}
       <ul class="notes-list">
@@ -224,7 +224,7 @@ function generateNotesTOC() {
   let tocHTML = '<ul>';
 
   // Add main sections
-  tocHTML += '<li><a href="#categories" class="toc-level-1">笔记分类</a></li>';
+  tocHTML += '<li><a href="#categories" class="toc-level-1">Categories</a></li>';
 
   // Add category links
   const categoryLinks = document.querySelectorAll('.toc-link[data-category]');
@@ -273,7 +273,7 @@ function updateCategoryTOC(categoryId) {
   if (!tocContent) return;
 
   let tocHTML = '<ul>';
-  tocHTML += '<li><a href="#" class="toc-level-1" onclick="showCategories()">← 返回分类列表</a></li>';
+  tocHTML += '<li><a href="#" class="toc-level-1" onclick="showCategories()">← Back to categories</a></li>';
 
   // Add notes in this category
   const categorySection = document.getElementById(categoryId);
