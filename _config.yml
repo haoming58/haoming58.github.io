@@ -85,8 +85,8 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: Haoming 的 Vlog # blog_name will be displayed in your blog page
-blog_description: 记录生活、学习与思考
+blog_name: Haoming's Vlog # blog_name will be displayed in your blog page
+blog_description: Notes on life, learning, and thinking
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 

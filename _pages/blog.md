@@ -77,14 +77,14 @@ pagination:
 <p class="card-text">{{ post.description }}</p>
 
                     {% if post.external_source == blank %}
-                      {% assign read_time = post.content | strip_html | number_of_words: "auto" | divided_by: 300 | plus: 1 %}
+                      {% assign read_time = post.content | strip_html | number_of_words: "auto" | divided_by: 250 | plus: 1 %}
                     {% else %}
-                      {% assign read_time = post.feed_content | strip_html | number_of_words: "auto" | divided_by: 300 | plus: 1 %}
+                      {% assign read_time = post.feed_content | strip_html | number_of_words: "auto" | divided_by: 250 | plus: 1 %}
                     {% endif %}
                     {% assign year = post.date | date: "%Y" %}
 
                     <p class="post-meta">
-                      {{ read_time }} 分钟阅读 &nbsp; &middot; &nbsp;
+                      {{ read_time }} min read &nbsp; &middot; &nbsp;
                       <a href="{{ year | prepend: '/blog/' | relative_url }}">
                         <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
                     </p>
@@ -112,9 +112,9 @@ pagination:
     {% for post in postlist %}
 
     {% if post.external_source == blank %}
-      {% assign read_time = post.content | strip_html | number_of_words: "auto" | divided_by: 300 | plus: 1 %}
+      {% assign read_time = post.content | strip_html | number_of_words: "auto" | divided_by: 250 | plus: 1 %}
     {% else %}
-      {% assign read_time = post.feed_content | strip_html | number_of_words: "auto" | divided_by: 300 | plus: 1 %}
+      {% assign read_time = post.feed_content | strip_html | number_of_words: "auto" | divided_by: 250 | plus: 1 %}
     {% endif %}
     {% assign year = post.date | date: "%Y" %}
     {% assign tags = post.tags | join: "" %}
@@ -141,7 +141,7 @@ pagination:
       </h3>
       <p>{{ post.description }}</p>
       <p class="post-meta">
-        {{ read_time }} 分钟阅读 &nbsp; &middot; &nbsp;
+        {{ read_time }} min read &nbsp; &middot; &nbsp;
         {{ post.date | date: '%Y-%m-%d' }}
         {% if post.external_source %}
         &nbsp; &middot; &nbsp; {{ post.external_source }}
@@ -188,7 +188,7 @@ pagination:
     {% endfor %}
 
     {% if postlist.size == 0 %}
-      <li><p class="post-meta">还没有文章，第一篇正在路上。</p></li>
+      <li><p class="post-meta">No posts yet. The first one is on its way.</p></li>
     {% endif %}
 
   </ul>
