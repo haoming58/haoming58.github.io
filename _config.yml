@@ -187,7 +187,7 @@ exclude:
   - README.md
   - readme_preview/
   - vendor
-  - _backup
+  - "**/.ipynb_checkpoints/**"
 keep_files:
   - CNAME
   - .nojekyll

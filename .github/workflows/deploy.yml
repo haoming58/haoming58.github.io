@@ -29,18 +29,8 @@ jobs:
           ruby-version: '3.2'
           bundler-cache: true
 
-      - name: Cache Ruby gems
-        uses: actions/cache@v4
-        with:
-          path: vendor/bundle
-          key: ${{ runner.os }}-gems-${{ hashFiles('**/Gemfile.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-gems-
-
-      - name: Install dependencies
-        run: |
-          bundle config set path vendor/bundle
-          bundle install --jobs 4 --retry 3
+      - name: Check site invariants
+        run: ruby bin/check-site.rb
 
       - name: Setup Pages
         id: pages
